@@ -1,7 +1,7 @@
 /* ===== ČOVJEČE LIGA - app.js ===== */
 
 const API_URL = 'https://script.google.com/macros/s/AKfycbzaLXot1Cc4SwywMZEucyG5hYLSVNoE1GlgVxQY0PXFjlF-DJ-4SjK4SXnlJXaJKzg/exec';
-const APP_VERSION = 'v2.10.0';
+const APP_VERSION = 'v2.11.0';
 
 let state = { leagueName: 'ONK-BAK', players: [], rounds: [] };
 let isSaving = false;
@@ -111,8 +111,10 @@ function computePlayerStats(playerId) {
   s.kola = kolaSet.size;
   s.propustena = state.rounds.length - s.kola;
   s.kazna = s.propustena;
-  const prosjek = s.partije > 0 ? s.bodovi / s.partije : 0;
-  s.rez = s.partije > 0 ? prosjek + s.kazna : null;
+  // Bodovi po partijama za prikaz = zbroj bodova + kazna (kao kod bodova po mjestima)
+  s.bodoviSaKaznom = s.partije > 0 ? s.bodovi + s.kazna : null;
+  // Prosjek bod. = (bodovi po partijama + kazna) / partije
+  s.rez = s.partije > 0 ? (s.bodovi + s.kazna) / s.partije : null;
   const totalPossible = state.rounds.length * 4;
   s.pct = totalPossible > 0 ? Math.round((s.partije / totalPossible) * 100) : 0;
   return s;
@@ -384,7 +386,7 @@ function renderTable() {
       <td class="col-num">${s.kola}</td>
       <td class="col-num" style="color:var(--ghost-red)">${s.propustena > 0 ? s.propustena : '—'}</td>
       <td class="col-num">${s.partije}</td>
-      <td class="col-num">${s.bodovi}</td>
+      <td class="col-num">${s.bodoviSaKaznom !== null ? s.bodoviSaKaznom : '—'}</td>
       <td class="col-num">${s.posSum !== null ? s.posSum : '—'}</td>
       <td class="col-num">${kaznaStr}</td>
       <td class="col-rez ${posClass}">${s.avgPos !== null ? s.avgPos.toFixed(2) : '—'}</td>
