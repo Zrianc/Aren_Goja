@@ -103,7 +103,10 @@ const DrawShow = (() => {
   }
   const clips = {};
   // glasovi: snimke iz tvog glasa (g0-g7) + računalni glas za Doktor Eougen (n4); više zapisa istog imena
-  const VOX=[['g0',['wimp lo','wimplo']],['g1',['tut ankh amon','tutankamon','tutankhamon','tuta','tut']],['g2',['machine gun cvelly','cvelly']],['g3',['n-ergy','nergy','energy']],['g4',['doktor juragan','dr juragan','juragan']],['g5',['enzo']],['g6',['black bird','blackbird']],['g7',['night rider kitt','night rider kit','knight rider kitt','kitt','kit']],['n4',['doktor eougen','dr eougen','eougen']]];
+  const VOX=[['g0',['wimp lo','wimplo']],['g1',['tut ankh amon','tutankamon','tutankhamon','tuta','tut']],['g2',['machine gun cvelly','cvelly']],['g3',['n-ergy','nergy','energy']],['g4',['doktor juragan','dr juragan','juragan']],['g5',['enzo']],['g6',['black bird','blackbird']],['g7',['night rider kitt','night rider kit','knight rider kitt','kitt','kit']],['n4',['doktor eougen','dr eougen','eougen']],
+    // ONK-BAK: računalni glas spikera (v0-v7)
+    ['v0',['master pain','master']],['v1',['irvas']],['v2',['usud']],['v3',['mutapa']],['v4',['rodrigo borgia','borgia']],
+    ['v5',['nakitu minayashi','nakitu minajaši','nakitu minajasi','nakitu']],['v6',['worf']],['v7',['ataturk','atatürk']]];
   const vkey=s=>String(s).toLowerCase().replace(/[^a-z0-9čćđšž]/g,'');
   function voxFind(name){
    const c=vkey(name);let hit=VOX.find(([,al])=>al.some(a=>vkey(a)===c));if(hit)return hit[0];
@@ -111,7 +114,7 @@ const DrawShow = (() => {
    const w=' '+String(name).toLowerCase().replace(/[^a-z0-9čćđšž]+/g,' ').trim()+' ';let best=null,bl=0;
    VOX.forEach(([f,al])=>al.forEach(a=>{const x=' '+a.replace(/[^a-z0-9čćđšž]+/g,' ').trim()+' ';if(w.includes(x)&&x.length>bl){best=f;bl=x.length}}));
    return best}
-  VOX.forEach(([f]) => { clips[f] = { url: BASE + f + '.mp3?v=3', raw: null, buf: null }; });
+  VOX.forEach(([f]) => { clips[f] = { url: BASE + f + '.mp3?v=4', raw: null, buf: null }; });
   function clipFor(name) { const f = voxFind(name); return f ? clips[f] : null; }
 
   const css = `
