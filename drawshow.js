@@ -115,7 +115,7 @@ const DrawShow = (() => {
    const w=' '+String(name).toLowerCase().replace(/[^a-z0-9čćđšž]+/g,' ').trim()+' ';let best=null,bl=0;
    VOX.forEach(([f,al])=>al.forEach(a=>{const x=' '+a.replace(/[^a-z0-9čćđšž]+/g,' ').trim()+' ';if(w.includes(x)&&x.length>bl){best=f;bl=x.length}}));
    return best}
-  VOX.forEach(([f]) => { clips[f] = { url: BASE + f + '.mp3?v=5', raw: null, buf: null }; });
+  VOX.forEach(([f]) => { clips[f] = { url: BASE + f + '.mp3?v=6', raw: null, buf: null }; });
   function clipFor(name) { const f = voxFind(name); return f ? clips[f] : null; }
 
   const css = `
