@@ -265,11 +265,14 @@ const DrawShow = (() => {
     else { const s = SEGS[fbSeg] || SEGS[0]; t = s.vs + (v.currentTime - s.a); }
     const n = doneAt(t); if (n !== shown) { shown = n; drawGfx(n); }
     $('.ds-ext').style.display = VEXT.some(([a, b]) => t >= a && t < b) ? 'flex' : 'none';
-    const k = VD.findIndex(d => t >= d.t0 - 0.02 && t <= d.t1 + 0.05);
+    // papirić s imenom prati SLIKU videa (ne sat zvuka), kao na Arena Sudu, da ime mirno sjedi na papiru
+    let tv = t;
+    if (mixMode) { const s = SEGS[fbSeg]; if (s && v.currentTime >= s.a - 0.05 && v.currentTime <= s.b + 0.05) tv = v.currentTime + s.off; }
+    const k = VD.findIndex(d => tv >= d.t0 - 0.02 && tv <= d.t1 + 0.05);
     if (k >= 0 && !$('.ds-final').classList.contains('on')) {
       const d = VD[k]; if (lastSlip !== k) { lastSlip = k; slip.textContent = names[k]; slip.style.display = 'block'; fitSlip(d); }
-      const tr = d.tr; let i = tr.findIndex(p => p[0] > t), x, y;
-      if (i <= 0) { [, x, y] = tr[i === 0 ? 0 : tr.length - 1]; } else { const a = tr[i - 1], b = tr[i], q = (t - a[0]) / (b[0] - a[0]); x = a[1] + (b[1] - a[1]) * q; y = a[2] + (b[2] - a[2]) * q; }
+      const tr = d.tr; let i = tr.findIndex(p => p[0] > tv), x, y;
+      if (i <= 0) { [, x, y] = tr[i === 0 ? 0 : tr.length - 1]; } else { const a = tr[i - 1], b = tr[i], q = (tv - a[0]) / (b[0] - a[0]); x = a[1] + (b[1] - a[1]) * q; y = a[2] + (b[2] - a[2]) * q; }
       slip.style.left = x + '%'; slip.style.top = y + '%';
     } else { slip.style.display = 'none'; lastSlip = -1; }
     raf = requestAnimationFrame(tick);
