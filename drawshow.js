@@ -304,7 +304,7 @@ const DrawShow = (() => {
   // 4. partija na kraju: pozdrav iz Gojanca (7 s), zahvala domaćinu (8 s), tablica stolova (10 s), odjavna špica
   function showGreeting() {
     clearTimeout(finalT); $('.ds-pc').classList.add('on');
-    if ($('#dsSnd').checked) { endEl.muted = false; endEl.currentTime = 0; endEl.play().catch(() => {}); }
+    if ($('#dsSnd').checked) { endEl.muted = false; try { endEl.currentTime = 0; } catch (e) {} endEl.play().catch(() => {}); }
     finalT = setTimeout(() => {
       if (!root) return; $('.ds-ty').classList.add('on');
       setTimeout(() => root && $('.ds-pc').classList.remove('on'), 1000);
@@ -333,10 +333,18 @@ const DrawShow = (() => {
       fbSeg = 0; v.muted = !$('#dsSnd').checked; v.currentTime = 0; v.play().catch(() => { v.muted = true; v.play(); });
     }, INTRO * 1000);
   }
+  // glazba za kraj 4. partije: "otključa" se unutar klika kojim kreće ždrijeb (gumb ili dodir na video),
+  // inače je mobitel/preglednik kasnije ne pusti
+  function primeEndMusic() {
+    if (!greeting) return;
+    if (!endEl.src) endEl.src = BASE + 'kraj.mp3?v=1';
+    endEl.muted = true;
+    const p = endEl.play(); if (p) p.then(() => { if (!$('.ds-pc').classList.contains('on')) { endEl.pause(); endEl.currentTime = 0; } endEl.muted = !$('#dsSnd').checked; }).catch(() => {});
+  }
   function start() {
     clearTimeout(introT);
     shown = -2; lastSlip = -1; running = false; skipped = false; fbSeg = 0;
-    $('.ds-outro').classList.remove('on'); $('.ds-intro').classList.remove('on'); hideFinal();
+    $('.ds-outro').classList.remove('on'); $('.ds-intro').classList.remove('on'); hideFinal(); primeEndMusic();
     $('#dsPause').disabled = true; $('#dsPause').textContent = 'Pauza';
     try { mixEl.pause(); } catch (e) {}
     // otključaj video i zapis unutar klika (preglednici puštaju zvuk samo nakon klika)
@@ -418,6 +426,7 @@ const DrawShow = (() => {
   function open(opts) {
     if (root) close();
     greeting = !!opts.greeting;   // Pozdravi iz Gojanca na kraju (samo 4. partija)
+    if (greeting) { endEl.src = BASE + 'kraj.mp3?v=1'; endEl.load(); }
     names = (opts.names || []).slice(0, 12);
     if (names.length !== 8 && names.length !== 12) return;
     const G = names.length / 4;
@@ -460,7 +469,6 @@ const DrawShow = (() => {
     mixEl.addEventListener('ended', () => { if (mixMode && !v.ended) { v.pause(); } });
     v.addEventListener('ended', () => { running = false; $('.ds-live').classList.remove('on'); if (!skipped) { if (greeting) showGreeting(); else showFinal(true); } $('#dsPause').disabled = true; $('#dsGo').textContent = 'Pogledaj ponovno'; });
     $('#dsGo').addEventListener('click', () => { if (mixState === 'loading' || mixState === 'none') return;
-      if (greeting) { endEl.src = BASE + 'kraj.mp3?v=1'; endEl.muted = true; endEl.play().then(() => { endEl.pause(); endEl.currentTime = 0; }).catch(() => {}); }
       start(); $('#dsGo').textContent = 'Ispočetka'; });
     $('#dsPause').addEventListener('click', togglePause);
     $('#dsSkip').addEventListener('click', skip);
