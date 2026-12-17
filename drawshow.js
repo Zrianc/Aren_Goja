@@ -40,7 +40,7 @@ const DrawShow = (() => {
   // ---- JEDAN ZVUČNI ZAPIS: pjesma + ton iz dvorane + imena slože se u jedan zapis koji svira kroz običan
   //      <audio>. Video je utišan i samo ga prati. Radi i pri zrcaljenju na TV i na iPhoneu u tihom načinu. ----
   const INTRO = 20, SR = 32000;
-  const AUD_SONG = BASE + 'uvod.mp3?v=2', AUD_HALL = BASE + 'zvuk.mp3?v=1';
+  const AUD_SONG = BASE + 'uvod.mp3?v=3', AUD_HALL = BASE + 'zvuk.mp3?v=1';
   const SILENT = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=';
   const rawCache = {}, decCache = {};
   let decCtx = null, mixEl = null, mixUrl = null, mixState = 'none', mixGen = 0, pending = false, mixMode = false;
