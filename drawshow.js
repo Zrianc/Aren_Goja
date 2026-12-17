@@ -263,7 +263,7 @@ const DrawShow = (() => {
     raf = requestAnimationFrame(tick);
   }
 
-  let finalT = 0;
+  let finalT = 0, greeting = false;
   function showFinal(thenOutro) {
     const G = GROUPS.length, el = $('.ds-final');
     el.innerHTML = '<h3><small>ŽDRIJEB JE ZAVRŠEN</small>STOLOVI</h3>';
@@ -395,6 +395,7 @@ const DrawShow = (() => {
 
   function open(opts) {
     if (root) close();
+    greeting = !!opts.greeting;   // Pozdravi iz Gojanca na kraju (samo 4. partija)
     names = (opts.names || []).slice(0, 12);
     if (names.length !== 8 && names.length !== 12) return;
     const G = names.length / 4;
@@ -434,7 +435,7 @@ const DrawShow = (() => {
     v = $('video'); slip = $('.ds-slip'); v.muted = true;
     mixEl = new Audio(); mixEl.preload = 'auto'; mixState = 'none';
     mixEl.addEventListener('ended', () => { if (mixMode && !v.ended) { v.pause(); } });
-    v.addEventListener('ended', () => { running = false; $('.ds-live').classList.remove('on'); if (!skipped) showGreeting(); $('#dsPause').disabled = true; $('#dsGo').textContent = 'Pogledaj ponovno'; });
+    v.addEventListener('ended', () => { running = false; $('.ds-live').classList.remove('on'); if (!skipped) { if (greeting) showGreeting(); else showFinal(true); } $('#dsPause').disabled = true; $('#dsGo').textContent = 'Pogledaj ponovno'; });
     $('#dsGo').addEventListener('click', () => { if (mixState === 'loading' || mixState === 'none') return; start(); $('#dsGo').textContent = 'Ispočetka'; });
     $('#dsPause').addEventListener('click', togglePause);
     $('#dsSkip').addEventListener('click', skip);

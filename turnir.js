@@ -512,7 +512,7 @@ function tShowDraw(t, gi, autoplay) {
   const g = t && t.games[gi];
   if (!g || !g.show || typeof DrawShow === 'undefined') return;
   const nm = id => (t.players.find(p => p.id === id) || {}).name || '?';
-  DrawShow.open({ names: g.show.order.map(nm), groups: T_STOLOVI.slice(0, g.tables.length), title: `${t.name} · Partija ${gi + 1}`, autoplay: !!autoplay });
+  DrawShow.open({ names: g.show.order.map(nm), groups: T_STOLOVI.slice(0, g.tables.length), title: `${t.name} · Partija ${gi + 1}`, autoplay: !!autoplay, greeting: gi === 3 });   // Pozdravi iz Gojanca samo u 4. partiji
 }
 
 function tReadTable(key, players) {
