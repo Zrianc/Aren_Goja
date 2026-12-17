@@ -106,7 +106,8 @@ const DrawShow = (() => {
   const VOX=[['g0',['wimp lo','wimplo']],['g1',['tut ankh amon','tutankamon','tutankhamon','tuta','tut']],['g2',['machine gun cvelly','cvelly']],['g3',['n-ergy','nergy','energy']],['g4',['doktor juragan','dr juragan','juragan']],['g5',['enzo']],['g6',['black bird','blackbird']],['g7',['night rider kitt','night rider kit','knight rider kitt','kitt','kit']],['n4',['doktor eougen','dr eougen','eougen']],
     // ONK-BAK: tvoje snimke (v0-v7)
     ['v0',['master pain','master']],['v1',['irvas']],['v2',['usud']],['v3',['mutapa']],['v4',['rodrigo borgia','borgia']],
-    ['v5',['nakitu minayashi','nakitu minajaši','nakitu minajasi','nakitu']],['v6',['worf']],['v7',['ataturk','atatürk']]];
+    ['v5',['nakitu minayashi','nakitu minajaši','nakitu minajasi','nakitu']],['v6',['worf']],['v7',['ataturk','atatürk']],
+    ['v8',['titan']]];   // Titan: računalni glas dok ne stigne snimka
   const vkey=s=>String(s).toLowerCase().replace(/[^a-z0-9čćđšž]/g,'');
   function voxFind(name){
    const c=vkey(name);let hit=VOX.find(([,al])=>al.some(a=>vkey(a)===c));if(hit)return hit[0];
