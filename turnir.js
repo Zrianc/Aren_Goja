@@ -7,16 +7,16 @@
  *  - Završnica: poredak se dijeli na skupine po 4. Prvi stol igra jednu partiju za pobjedu (1.-4.),
  *    zadnji stol za poraz (npr. 9.-12.). Skupine u sredini (npr. 5.-8.) ne igraju: mjesta dobivaju
  *    odmah, po bodovima iz kvalifikacija.
- *  - Ždrijeb s videom: 8 igrača (2 stola: Pacman, Brixton) ili 12 igrača (3 stola: Pacman, Brixton, Goja).
+ *  - Ždrijeb s videom: 8 igrača (Stol 1 i 2) ili 12 igrača (Stol 1, 2 i 3).
  * Turniri su odvojeni od lige i spremaju se u state.tournaments.
  */
 
 const T_PARTIJE = 4;
 const T_MIN = 8;
 const T_LOCAL_KEY = 'goja-turniri';
-const T_STOLOVI = ['Pacman', 'Brixton', 'Goja'];       // nazivi stolova kod ždrijeba s videom
+const T_STOLOVI = ['Stol 1', 'Stol 2', 'Stol 3'];      // nazivi stolova kod ždrijeba s videom
 const T_VIDEO_N = [8, 12];                              // broj igrača za koji postoji video ždrijeb
-function tStolLabel(g, ti) { return g && g.show ? `Stol ${ti + 1} · ${T_STOLOVI[ti]}` : `Stol ${ti + 1}`; }
+function tStolLabel(g, ti) { return `Stol ${ti + 1}`; }
 function tAutoPlaces(g) { return Object.fromEntries(g.players.map((pid, k) => [pid, k + 1])); }
 function tGroupDone(g) { return !!(g.auto || (g.result && g.players.every(pid => g.result.places[pid]))); }
 
@@ -279,7 +279,7 @@ function tNewFormHtml() {
       <div class="t-count" id="tCount">0 igrača</div>
     </div>
     ${chips ? `<div class="form-group"><label>Brzo dodaj igrače iz lige</label><div class="t-chips">${chips}</div></div>` : ''}
-    <p class="hint">S 8 ili 12 igrača stolovi se izvlače uz video ždrijeba (Pacman = Stol 1, Brixton = Stol 2, Goja = Stol 3). Za stolom su 4 igrača. Ako broj igrača nije djeljiv s 4, neki stolovi imaju 3 igrača (tamo je zadnji drek i nosi 4 boda).<br>
+    <p class="hint">S 8 ili 12 igrača stolovi se izvlače uz video ždrijeba (Stol 1, Stol 2 i Stol 3). Za stolom su 4 igrača. Ako broj igrača nije djeljiv s 4, neki stolovi imaju 3 igrača (tamo je zadnji drek i nosi 4 boda).<br>
     Završnica: najbolja 4 igraju za pobjedu, najlošija 4 za zadnja mjesta, a oni u sredini ne igraju i mjesta dobivaju po bodovima.</p>
     <div class="form-actions">
       <button class="btn btn-primary" onclick="tCreate()">💾 Napravi turnir</button>
@@ -493,7 +493,7 @@ async function tDraw(id, gi) {
   const t = tGet(id); if (!t || !isAdmin) return;
   if (t.games[gi] && t.games[gi].results && t.games[gi].results.some(r => r) ) { showToast('Partija već ima rezultate', true); return; }
   if (T_VIDEO_N.includes(t.players.length) && typeof DrawShow !== 'undefined') {
-    // 8 ili 12 igrača: ždrijeb s videom. Redom izvučeni idu naizmjence u Pacman, Brixton (i Goja kod 12).
+    // 8 ili 12 igrača: ždrijeb s videom. Redom izvučeni idu naizmjence za Stol 1, 2 (i 3 kod 12).
     const order = tShuffle(t.players.map(p => p.id));
     const k = t.players.length / 4;
     t.games[gi] = { tables: Array.from({ length: k }, (_, s) => order.filter((_, i) => i % k === s)), results: [], show: { order } };
