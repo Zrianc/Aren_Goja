@@ -7,7 +7,7 @@
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
   <title>ONK-BAK · Liga Čovječe ne ljuti se</title>
-  <link rel="stylesheet" href="style.css?v=2-8-1" />
+  <link rel="stylesheet" href="style.css?v=2-9-0" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;600;700&family=Cinzel:wght@600;700;900&family=Share+Tech+Mono&display=swap" />
 </head>
@@ -26,6 +26,7 @@
       <button class="nav-btn admin-only" data-view="novo-kolo" style="display:none;"><span>➕</span> Novo kolo</button>
       <button class="nav-btn admin-only" data-view="igraci" style="display:none;"><span>👥</span> Igrači</button>
       <button class="nav-btn" data-view="povijest"><span>⟳</span> Povijest</button>
+      <button class="nav-btn" data-view="turniri"><span>🏟️</span> Turniri</button>
       <button class="nav-btn admin-only" data-view="postavke" style="display:none;"><span>⚙</span> Postavke</button>
     </nav>
 
@@ -149,6 +150,11 @@
       </div>
     </section>
 
+    <section class="view" id="view-turniri">
+      <div class="view-header"><h2>🏟️ POSEBNI TURNIRI</h2></div>
+      <div id="turniriWrap"></div>
+    </section>
+
     <section class="view" id="view-postavke">
       <div class="view-header"><h2>⚙ POSTAVKE</h2></div>
       <div class="settings-grid">
@@ -162,6 +168,8 @@
   <div class="modal-overlay" id="playerModal"><div class="modal-box"><button class="modal-close" id="modalClose">✕</button><div id="playerModalContent"></div></div></div>
   <div class="modal-overlay" id="adminModal"><div class="modal-box admin-modal-box"><button class="modal-close" id="adminModalClose">✕</button><div class="modal-icon">🔐</div><h3>ADMIN PRIJAVA</h3><input type="password" id="adminPinInput" class="form-input" placeholder="Unesite PIN..." maxlength="20" /><button class="btn btn-primary" id="adminPinSubmit">Prijava</button><p id="adminPinError" style="display:none;">⚠ Pogrešan PIN!</p></div></div>
   <div class="toast" id="toast"></div>
-  <script src="app.js?v=casino-v2-11-0"></script>
+  <script src="app.js?v=casino-v2-12-0"></script>
+  <script src="turnir.js?v=goja-1"></script>
+  <script src="drawshow.js?v=goja-1"></script>
 </body>
 </html>

@@ -1,7 +1,7 @@
 /* ===== ČOVJEČE LIGA - app.js ===== */
 
 const API_URL = 'https://script.google.com/macros/s/AKfycbzaLXot1Cc4SwywMZEucyG5hYLSVNoE1GlgVxQY0PXFjlF-DJ-4SjK4SXnlJXaJKzg/exec';
-const APP_VERSION = 'v2.11.0';
+const APP_VERSION = 'v2.12.0';
 
 let state = { leagueName: 'ONK-BAK', players: [], rounds: [] };
 let isSaving = false;
@@ -28,6 +28,7 @@ async function loadFromCloud() {
     const data = await apiLoad();
     if (data.error) throw new Error(data.error);
     state = { ...state, ...data };
+    if (typeof tAfterCloudLoad === 'function') tAfterCloudLoad(data);
     renderCurrentView();
     showSyncStatus('● SINHRO: U AŽURU');
   } catch(e) { showSyncStatus('❌ Greška: ' + e.message, true); }
@@ -61,6 +62,7 @@ function renderCurrentView() {
   else if (currentView === 'povijest') renderPovijest();
   else if (currentView === 'igraci') renderPlayers();
   else if (currentView === 'postavke') renderPostavke();
+  else if (currentView === 'turniri' && typeof renderTurniri === 'function' && !tDirty) renderTurniri();
 }
 
 // =====================
@@ -257,6 +259,11 @@ function setAdminMode(active) {
   if (!active && ['novo-kolo', 'igraci', 'postavke'].includes(currentView)) {
     showView('tablica');
   }
+  if (currentView === 'turniri' && typeof renderTurniri === 'function') {
+    if (!active && tView.mode === 'new') tView = { mode: 'list', id: null };
+    tDirty = false;
+    renderTurniri();
+  }
 }
 
 function openAdminModal() {
@@ -307,6 +314,7 @@ function showView(name) {
   if (name === 'povijest') renderPovijest();
   if (name === 'igraci') renderPlayers();
   if (name === 'postavke') renderPostavke();
+  if (name === 'turniri' && typeof renderTurniri === 'function') renderTurniri();
 }
 
 // =====================
@@ -1025,7 +1033,8 @@ async function importData(file) {
 async function resetLeague() {
   const input = prompt('Upiši "RESET" za potvrdu:');
   if (input !== 'RESET') { showToast('Reset otkazan'); return; }
-  state = { leagueName: 'ONK-BAK', players: [], rounds: [] };
+  // turniri su odvojeni od lige i ostaju sačuvani
+  state = { leagueName: 'ONK-BAK', players: [], rounds: [], tournaments: state.tournaments || [] };
   await saveToCloud();
   showView('tablica');
   showToast('Liga resetirana');
