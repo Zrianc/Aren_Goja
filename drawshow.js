@@ -1,7 +1,7 @@
 /* ===== ŽDRIJEB S VIDEOM (8 ili 12 igrača) - drawshow.js =====
  * Kod 12 igrača video ima 12 izvlačenja: iza 7. izvlačenja ponove se snimke 2.-5. izvlačenja, a zadnje
  * izvlačenje je ono s kraja videa. Igrači idu redom u 3 skupine (Pacman, Brixton, Goja).
- * Ista emisija kao aplikacija "Ždrijeb igrača": uvod iz Kaposvára (10 s, uz pjesmu), video s 8 izvlačenja, odjavna špica s logom,
+ * Ista emisija kao aplikacija "Ždrijeb igrača": uvod iz Kaposvára (20 s, uz pjesmu), video s 8 izvlačenja, odjavna špica s logom,
  * ime na papiriću, glas, skupine Pacman i Brixton. Pacman = Stol 1, Brixton = Stol 2.
  * DrawShow.open({ names: [8 imena redom kako se izvlače], title }) */
 const DrawShow = (() => {
@@ -39,7 +39,7 @@ const DrawShow = (() => {
   let skipped = false, root = null, v, slip, names = [], running = false, shown = -2, lastSlip = -1, introT = 0, raf = 0;
   // ---- JEDAN ZVUČNI ZAPIS: pjesma + ton iz dvorane + imena slože se u jedan zapis koji svira kroz običan
   //      <audio>. Video je utišan i samo ga prati. Radi i pri zrcaljenju na TV i na iPhoneu u tihom načinu. ----
-  const INTRO = 10, SR = 32000;
+  const INTRO = 20, SR = 32000;
   const AUD_SONG = BASE + 'uvod.mp3?v=3', AUD_HALL = BASE + 'zvuk.mp3?v=1';
   const SILENT = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=';
   const rawCache = {}, decCache = {};
@@ -136,7 +136,7 @@ const DrawShow = (() => {
   .ds-ext .b{display:flex;gap:1em;white-space:nowrap;overflow:hidden}
   .ds-intro{position:absolute;inset:0;overflow:hidden;display:none;background:#000}
   .ds-intro.on{display:block}
-  .ds-intro img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 58%;animation:dskb 10.4s linear both}
+  .ds-intro img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 58%;animation:dskb 20.4s linear both}
   @keyframes dskb{from{transform:scale(1.02)}to{transform:scale(1.14) translate(-1%,1%)}}
   .ds-intro .cap{position:absolute;left:4%;bottom:9%;display:flex;flex-direction:column;align-items:flex-start;font-family:"Barlow Condensed",sans-serif;animation:dssl .7s .4s cubic-bezier(.2,.9,.2,1) both}
   @keyframes dssl{from{transform:translateX(-120%)}}
@@ -218,7 +218,7 @@ const DrawShow = (() => {
   function tick() {
     if (!root) return;
     if (mixMode && mixEl && !mixEl.paused) {
-      // zapis je glavni sat: prvih 10 s uvod, zatim video prati zapis
+      // zapis je glavni sat: prvih 20 s uvod, zatim video prati zapis
       const mt = mixEl.currentTime;
       if (mt >= INTRO && !v.ended) {
         if (!running) { $('.ds-intro').classList.remove('on'); running = true; $('#dsPause').disabled = false; }
