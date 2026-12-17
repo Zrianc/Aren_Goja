@@ -688,8 +688,7 @@ function tTvFullscreen() {
     currentView = 'turniri';
     document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === 'view-turniri'));
     renderTurniri();
-    // češće osvježavanje (svakih 15 s) i sat
-    setInterval(() => { if (!isSaving) loadFromCloud(); }, 15000);
+    // TV: rezultati se osvježavaju sami (svakih 5 s, isto kao ostatak aplikacije) i sat
     const clock = () => { const c = document.getElementById('tvClock'); if (c) { const d = new Date(); c.textContent = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; } };
     clock(); setInterval(clock, 10000);
     new MutationObserver(clock).observe(document.getElementById('turniriWrap'), { childList: true });

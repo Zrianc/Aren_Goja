@@ -1,7 +1,7 @@
 /* ===== ČOVJEČE LIGA - app.js ===== */
 
 const API_URL = 'https://script.google.com/macros/s/AKfycbzaLXot1Cc4SwywMZEucyG5hYLSVNoE1GlgVxQY0PXFjlF-DJ-4SjK4SXnlJXaJKzg/exec';
-const APP_VERSION = 'v2.12.0';
+const APP_VERSION = 'v2.13.0';
 
 let state = { leagueName: 'ONK-BAK', players: [], rounds: [] };
 let isSaving = false;
@@ -22,20 +22,33 @@ async function apiSave(data) {
   if (!res.ok) throw new Error('Greška pri spremanju');
   return await res.json();
 }
-async function loadFromCloud() {
-  showSyncStatus('⏳ Učitavanje...');
+// Automatsko osvježavanje: svakih 5 s provjeri ima li novih rezultata; tablica se iscrta samo kad se nešto promijenilo.
+const REFRESH_MS = 5000;
+let loadInFlight = false, saveGen = 0, lastCloudJson = '';
+async function loadFromCloud(silent = false) {
+  if (loadInFlight || isSaving) return;
+  loadInFlight = true;
+  const gen = saveGen;
+  if (!silent) showSyncStatus('⏳ Učitavanje...');
   try {
     const data = await apiLoad();
     if (data.error) throw new Error(data.error);
-    state = { ...state, ...data };
-    if (typeof tAfterCloudLoad === 'function') tAfterCloudLoad(data);
-    renderCurrentView();
+    // ako se u međuvremenu nešto spremilo s ovog uređaja, ovaj (stariji) odgovor se zanemaruje
+    if (gen !== saveGen || isSaving) return;
+    const json = JSON.stringify(data);
+    if (json !== lastCloudJson) {
+      lastCloudJson = json;
+      state = { ...state, ...data };
+      if (typeof tAfterCloudLoad === 'function') tAfterCloudLoad(data);
+      renderCurrentView();
+    }
     showSyncStatus('● SINHRO: U AŽURU');
   } catch(e) { showSyncStatus('❌ Greška: ' + e.message, true); }
+  finally { loadInFlight = false; }
 }
 async function saveToCloud() {
   if (isSaving) return;
-  isSaving = true;
+  isSaving = true; saveGen++;
   showSyncStatus('💾 Spremanje...');
   try {
     const result = await apiSave(state);
@@ -44,7 +57,7 @@ async function saveToCloud() {
   } catch(e) {
     showSyncStatus('❌ Greška pri spremanju', true);
     showToast('Greška: ' + e.message, true);
-  } finally { isSaving = false; }
+  } finally { isSaving = false; saveGen++; }
 }
 function showSyncStatus(msg, isError = false) {
   const el = document.getElementById('syncStatus');
@@ -54,8 +67,10 @@ function showSyncStatus(msg, isError = false) {
 }
 function startAutoRefresh() {
   if (autoRefreshInterval) clearInterval(autoRefreshInterval);
-  autoRefreshInterval = setInterval(loadFromCloud, 30000);
+  autoRefreshInterval = setInterval(() => { if (!document.hidden) loadFromCloud(true); }, REFRESH_MS);
 }
+// kad se ekran/kartica ponovno otvori, odmah povuci najnovije
+document.addEventListener('visibilitychange', () => { if (!document.hidden) loadFromCloud(true); });
 function renderCurrentView() {
   if (currentView === 'tablica') renderTable();
   else if (currentView === 'kola') renderKola();
