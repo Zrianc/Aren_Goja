@@ -148,7 +148,16 @@ const DrawShow = (() => {
   .ds-org{position:absolute;top:4%;right:6.5%;height:13cqh;z-index:5;pointer-events:none;opacity:.95}
   .ds-live::before{content:"";width:.5em;height:.5em;border-radius:50%;background:#fff;animation:dsbl 1.2s steps(2) infinite}
   @keyframes dsbl{50%{opacity:0}}
-  .ds-outro{position:absolute;inset:0;z-index:6;display:grid;place-items:center;background:radial-gradient(circle at 50% 50%,#0a1a5c 0%,#000 70%);visibility:hidden;opacity:0;transition:opacity 1.2s,visibility 0s 1.2s}
+  .ds-final{position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;justify-content:center;gap:3cqh;padding:4cqh 5cqw;background:linear-gradient(160deg,#0b1d63f2,#1d47d6e6);visibility:hidden;opacity:0;transition:opacity .8s,visibility 0s .8s;font-family:Barlow,system-ui,sans-serif;color:#fff}
+  .ds-final.on{visibility:visible;opacity:1;transition:opacity .8s}
+  .ds-final h3{margin:0;font:800 7cqh/1 "Barlow Condensed",sans-serif;letter-spacing:.04em;text-align:center}
+  .ds-final h3 small{display:block;font:700 3cqh/1.4 Barlow,sans-serif;color:#ffc83d;letter-spacing:.12em}
+  .ds-fcols{display:grid;gap:2.4cqw}
+  .ds-fcol{background:#ffffff14;border:1px solid #ffffff33;border-radius:1.4cqh;padding:2cqh 2cqw}
+  .ds-fcol h4{margin:0 0 1.4cqh;font:800 4.4cqh/1 "Barlow Condensed",sans-serif;color:#ffc83d;text-transform:uppercase}
+  .ds-fcol div{font:700 4.6cqh/1.5 "Barlow Condensed",sans-serif;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:0;animation:dsfin .5s both}
+  @keyframes dsfin{from{opacity:0;transform:translateY(1cqh)}to{opacity:1;transform:none}}
+  .ds-outro{position:absolute;inset:0;z-index:7;display:grid;place-items:center;background:radial-gradient(circle at 50% 50%,#0a1a5c 0%,#000 70%);visibility:hidden;opacity:0;transition:opacity 1.2s,visibility 0s 1.2s}
   .ds-outro.on{visibility:visible;opacity:1;transition:opacity 1.2s}
   .ds-outro img{height:86cqh;width:86cqh;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #1f6bff55,0 0 60px #1f6bffaa}
   .ds-outro.on img{animation:dsout 7s cubic-bezier(.2,.8,.2,1) both,dsglow 2.4s 2s ease-in-out infinite alternate}
@@ -240,6 +249,27 @@ const DrawShow = (() => {
     raf = requestAnimationFrame(tick);
   }
 
+  let finalT = 0;
+  function showFinal(thenOutro) {
+    const G = GROUPS.length, el = $('.ds-final');
+    el.innerHTML = '<h3><small>ŽDRIJEB JE ZAVRŠEN</small>STOLOVI</h3>';
+    const cols = document.createElement('div'); cols.className = 'ds-fcols'; cols.style.gridTemplateColumns = `repeat(${G},1fr)`;
+    GROUPS.forEach((g, gi) => {
+      const col = document.createElement('div'); col.className = 'ds-fcol';
+      const h = document.createElement('h4'); h.textContent = `Stol ${gi + 1} · ${g}`; col.appendChild(h);
+      names.forEach((nm, k) => {
+        if (k % G !== gi) return;
+        const d = document.createElement('div'); d.textContent = nm; d.style.animationDelay = (0.3 + k * 0.15) + 's'; col.appendChild(d);
+      });
+      cols.appendChild(col);
+    });
+    el.appendChild(cols);
+    el.classList.add('on');
+    clearTimeout(finalT);
+    // tablica stoji 10 s, zatim odjavna špica s logom
+    if (thenOutro) finalT = setTimeout(() => { if (root) $('.ds-outro').classList.add('on'); }, 10000);
+  }
+  function hideFinal() { clearTimeout(finalT); if (root) $('.ds-final').classList.remove('on'); }
   function showIntro() {
     const intro = $('.ds-intro');
     [intro.querySelector('img'), intro.querySelector('.cap')].forEach(e => { e.style.animation = 'none'; void e.offsetWidth; e.style.animation = ''; });
@@ -265,7 +295,7 @@ const DrawShow = (() => {
   function start() {
     clearTimeout(introT);
     shown = -2; lastSlip = -1; running = false; skipped = false; fbSeg = 0;
-    $('.ds-outro').classList.remove('on'); $('.ds-intro').classList.remove('on');
+    $('.ds-outro').classList.remove('on'); $('.ds-intro').classList.remove('on'); hideFinal();
     $('#dsPause').disabled = true; $('#dsPause').textContent = 'Pauza';
     try { mixEl.pause(); } catch (e) {}
     // otključaj video i zapis unutar klika (preglednici puštaju zvuk samo nakon klika)
@@ -293,7 +323,7 @@ const DrawShow = (() => {
   }
   function skip() {
     clearTimeout(introT); pending = false; $('.ds-intro').classList.remove('on'); $('.ds-start').style.display = 'none';
-    skipped = true; $('.ds-outro').classList.remove('on');
+    skipped = true; $('.ds-outro').classList.remove('on'); showFinal(false);
     try { mixEl.pause(); } catch (e) {}
     mixMode = false; running = false; v.pause();
     fbSeg = SEGS.length - 1;
@@ -302,7 +332,7 @@ const DrawShow = (() => {
     $('#dsPause').disabled = true;
   }
   function close() {
-    clearTimeout(introT); cancelAnimationFrame(raf); pending = false; mixGen++;
+    clearTimeout(introT); clearTimeout(finalT); cancelAnimationFrame(raf); pending = false; mixGen++;
     if (mixEl) { try { mixEl.pause(); mixEl.removeAttribute('src'); mixEl.load(); } catch (e) {} }
     if (mixUrl) { URL.revokeObjectURL(mixUrl); mixUrl = null; } mixState = 'none'; mixMode = false;
     if (v) { v.pause(); v.removeAttribute('src'); v.load(); }
@@ -364,6 +394,7 @@ const DrawShow = (() => {
         <div class="ds-intro"><img src="${BASE}djenne.jpg" alt="Timbuktu, Mali"><div class="cap"><b>UŽIVO</b><span>Izvlačenje ONK-BAK</span><i>Timbuktu, Mali</i></div></div>
         <div class="ds-live">UŽIVO</div>
         <img class="ds-org" src="${BASE}cuefa.svg?v=2" alt="ČUEFA">
+        <div class="ds-final"></div>
         <div class="ds-outro"><img src="logo.png" alt="ONK-BAK"></div>
         <div class="ds-start"><span>▶ Pokreni ždrijeb</span></div>
       </div></div>
@@ -383,7 +414,7 @@ const DrawShow = (() => {
     v = $('video'); slip = $('.ds-slip'); v.muted = true;
     mixEl = new Audio(); mixEl.preload = 'auto'; mixState = 'none';
     mixEl.addEventListener('ended', () => { if (mixMode && !v.ended) { v.pause(); } });
-    v.addEventListener('ended', () => { running = false; $('.ds-live').classList.remove('on'); if (!skipped) $('.ds-outro').classList.add('on'); $('#dsPause').disabled = true; $('#dsGo').textContent = 'Pogledaj ponovno'; });
+    v.addEventListener('ended', () => { running = false; $('.ds-live').classList.remove('on'); if (!skipped) showFinal(true); $('#dsPause').disabled = true; $('#dsGo').textContent = 'Pogledaj ponovno'; });
     $('#dsGo').addEventListener('click', () => { if (mixState === 'loading' || mixState === 'none') return; start(); $('#dsGo').textContent = 'Ispočetka'; });
     $('#dsPause').addEventListener('click', togglePause);
     $('#dsSkip').addEventListener('click', skip);
@@ -394,7 +425,7 @@ const DrawShow = (() => {
     $('#dsClose').addEventListener('click', close);
     $('#dsSnd').addEventListener('change', () => { const m = !$('#dsSnd').checked; mixEl.muted = m; if (!mixMode) v.muted = m; });
     $('#dsVoice').addEventListener('change', () => { if (!mixMode || mixEl.paused) prepareMix(); });
-    $('.ds-tv').addEventListener('click', () => { if ($('.ds-intro').classList.contains('on') || $('.ds-outro').classList.contains('on')) return; running ? togglePause() : start(); });
+    $('.ds-tv').addEventListener('click', () => { if ($('.ds-intro').classList.contains('on') || $('.ds-outro').classList.contains('on') || $('.ds-final').classList.contains('on')) return; running ? togglePause() : start(); });
     document.addEventListener('keydown', onKey);
     new ResizeObserver(() => { lastSlip = -1; }).observe($('.ds-tv'));
     drawGfx(0);
