@@ -145,6 +145,7 @@ const DrawShow = (() => {
   .ds-intro .cap i{background:#fff;color:#0b1d63;font-style:normal;font-weight:700;font-size:3.8cqh;padding:.15em .7em}
   .ds-live{position:absolute;top:4.5%;left:3%;display:none;align-items:center;gap:.45em;background:#e01b2f;color:#fff;font:800 4.2cqh/1 "Barlow Condensed",sans-serif;letter-spacing:.06em;padding:.35em .6em;border-radius:3px;z-index:5;pointer-events:none}
   .ds-live.on{display:flex}
+  .ds-org{position:absolute;top:4%;right:6.5%;height:13cqh;z-index:5;pointer-events:none;opacity:.95}
   .ds-live::before{content:"";width:.5em;height:.5em;border-radius:50%;background:#fff;animation:dsbl 1.2s steps(2) infinite}
   @keyframes dsbl{50%{opacity:0}}
   .ds-outro{position:absolute;inset:0;z-index:6;display:grid;place-items:center;background:radial-gradient(circle at 50% 50%,#0a1a5c 0%,#000 70%);visibility:hidden;opacity:0;transition:opacity 1.2s,visibility 0s 1.2s}
@@ -362,6 +363,7 @@ const DrawShow = (() => {
         <div class="ds-gfx ds-ext"><div class="h"></div><div class="b"></div></div>
         <div class="ds-intro"><img src="${BASE}djenne.jpg" alt="Timbuktu, Mali"><div class="cap"><b>UŽIVO</b><span>Izvlačenje ONK-BAK</span><i>Timbuktu, Mali</i></div></div>
         <div class="ds-live">UŽIVO</div>
+        <img class="ds-org" src="${BASE}cuefa.svg?v=2" alt="ČUEFA">
         <div class="ds-outro"><img src="logo.png" alt="ONK-BAK"></div>
         <div class="ds-start"><span>▶ Pokreni ždrijeb</span></div>
       </div></div>
