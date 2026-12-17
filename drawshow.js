@@ -162,6 +162,18 @@ const DrawShow = (() => {
   .ds-pc .cap b{background:#e01b2f;color:#fff;font-weight:800;font-size:4.2cqh;padding:.1em .6em}
   .ds-pc .cap span{background:linear-gradient(90deg,#0b1d63,#1d47d6);color:#fff;font-weight:800;font-size:8cqh;line-height:1.15;padding:.05em .55em .1em;text-transform:uppercase}
   .ds-pc .cap i{background:#fff;color:#0b1d63;font-style:normal;font-weight:700;font-size:3.8cqh;padding:.15em .7em}
+  .ds-ty{position:absolute;inset:0;z-index:6;display:grid;grid-template-columns:1.25fr 1fr;align-items:center;gap:4cqw;padding:0 6cqw;background:radial-gradient(circle at 75% 50%,#1d47d6 0%,#0b1d63 55%,#050d33 100%);visibility:hidden;opacity:0;transition:opacity 1s,visibility 0s 1s;pointer-events:none;font-family:"Barlow Condensed",sans-serif;color:#fff}
+  .ds-ty.on{visibility:visible;opacity:1;transition:opacity 1s}
+  .ds-ty .t{display:flex;flex-direction:column;align-items:flex-start;gap:1.2cqh}
+  .ds-ty .t b{background:#e01b2f;font-weight:800;font-size:4.6cqh;padding:.1em .6em;letter-spacing:.06em}
+  .ds-ty .t span{font-weight:800;font-size:8.6cqh;line-height:1.02;text-transform:uppercase}
+  .ds-ty .t em{font-style:normal;font-weight:800;font-size:4.8cqh;background:#fff;color:#0b1d63;padding:.12em .55em;margin-top:.6cqh}
+  .ds-ty .t i{font-style:normal;font-weight:600;font-size:4.2cqh;color:#ffc83d;font-family:Barlow,sans-serif}
+  .ds-ty .ph{justify-self:center;height:80cqh;aspect-ratio:857/994;background:#fff;padding:1.2cqh;border-radius:.6cqh;box-shadow:0 2cqh 5cqh #000b;transform:rotate(2.5deg)}
+  .ds-ty .ph img{width:100%;height:100%;object-fit:cover;display:block}
+  .ds-ty.on .ph{animation:dsph 1.1s .2s cubic-bezier(.2,.9,.2,1) both}
+  .ds-ty.on .t{animation:dssl .8s .5s cubic-bezier(.2,.9,.2,1) both}
+  @keyframes dsph{from{opacity:0;transform:rotate(9deg) scale(.85) translateY(6%)}to{opacity:1;transform:rotate(2.5deg)}}
   .ds-final{position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;justify-content:center;gap:3cqh;padding:4cqh 5cqw;background:linear-gradient(160deg,#0b1d63f2,#1d47d6e6);visibility:hidden;opacity:0;transition:opacity .8s,visibility 0s .8s;font-family:Barlow,system-ui,sans-serif;color:#fff}
   .ds-final.on{visibility:visible;opacity:1;transition:opacity .8s}
   .ds-final h3{margin:0;font:800 7cqh/1 "Barlow Condensed",sans-serif;letter-spacing:.04em;text-align:center}
@@ -264,6 +276,8 @@ const DrawShow = (() => {
   }
 
   let finalT = 0, greeting = false;
+  const endEl = new Audio(); endEl.preload = 'auto';   // nastavak pjesme na kraju 4. partije
+  function stopEndMusic() { try { endEl.pause(); endEl.currentTime = 0; } catch (e) {} }
   function showFinal(thenOutro) {
     const G = GROUPS.length, el = $('.ds-final');
     el.innerHTML = '<h3><small>ŽDRIJEB JE ZAVRŠEN</small>STOLOVI</h3>';
@@ -283,11 +297,16 @@ const DrawShow = (() => {
     // tablica stoji 10 s, zatim odjavna špica s logom
     if (thenOutro) finalT = setTimeout(() => { if (root) $('.ds-outro').classList.add('on'); }, 10000);
   }
-  function hideFinal() { clearTimeout(finalT); if (root) { $('.ds-final').classList.remove('on'); $('.ds-pc').classList.remove('on'); } }
-  // na kraju: pozdrav iz Gojanca (7 s), zatim tablica stolova (10 s), zatim odjavna špica
+  function hideFinal() { clearTimeout(finalT); if (root) { $('.ds-final').classList.remove('on'); $('.ds-pc').classList.remove('on'); $('.ds-ty').classList.remove('on'); } stopEndMusic(); }
+  // 4. partija na kraju: pozdrav iz Gojanca (7 s), zahvala domaćinu (8 s), tablica stolova (10 s), odjavna špica
   function showGreeting() {
     clearTimeout(finalT); $('.ds-pc').classList.add('on');
-    finalT = setTimeout(() => { if (!root) return; showFinal(true); setTimeout(() => root && $('.ds-pc').classList.remove('on'), 900); }, 7000);
+    if ($('#dsSnd').checked) { endEl.muted = false; endEl.currentTime = 0; endEl.play().catch(() => {}); }
+    finalT = setTimeout(() => {
+      if (!root) return; $('.ds-ty').classList.add('on');
+      setTimeout(() => root && $('.ds-pc').classList.remove('on'), 1000);
+      finalT = setTimeout(() => { if (!root) return; showFinal(true); setTimeout(() => root && $('.ds-ty').classList.remove('on'), 900); }, 8000);
+    }, 7000);
   }
   function showIntro() {
     const intro = $('.ds-intro');
@@ -351,7 +370,7 @@ const DrawShow = (() => {
     $('#dsPause').disabled = true;
   }
   function close() {
-    clearTimeout(introT); clearTimeout(finalT); cancelAnimationFrame(raf); pending = false; mixGen++;
+    clearTimeout(introT); clearTimeout(finalT); stopEndMusic(); cancelAnimationFrame(raf); pending = false; mixGen++;
     if (mixEl) { try { mixEl.pause(); mixEl.removeAttribute('src'); mixEl.load(); } catch (e) {} }
     if (mixUrl) { URL.revokeObjectURL(mixUrl); mixUrl = null; } mixState = 'none'; mixMode = false;
     if (v) { v.pause(); v.removeAttribute('src'); v.load(); }
@@ -415,6 +434,7 @@ const DrawShow = (() => {
         <div class="ds-live">UŽIVO</div>
         <img class="ds-org" src="${BASE}cuefa.svg?v=2" alt="ČUEFA">
         <div class="ds-pc"><img src="${BASE}gojanec.jpg?v=5" alt="Tabla naselja Gojanec"><div class="cap"><b>GOJANEC</b><span>Pozdravi iz Gojanca</span><i>mjesta gdje je nastao ONK-BAK</i></div></div>
+        <div class="ds-ty"><div class="t"><b>HVALA</b><span>Našem gostoljubivom domaćinu</span><em>Gospodin Tomislav Šipek „Ataturk“</em><i>koji nas je primio</i></div><div class="ph"><img src="${BASE}domacin.jpg?v=1" alt="Naš domaćin"></div></div>
         <div class="ds-final"></div>
         <div class="ds-outro"><img src="logo.png" alt="ONK-BAK"></div>
         <div class="ds-start"><span>▶ Pokreni ždrijeb</span></div>
@@ -436,7 +456,9 @@ const DrawShow = (() => {
     mixEl = new Audio(); mixEl.preload = 'auto'; mixState = 'none';
     mixEl.addEventListener('ended', () => { if (mixMode && !v.ended) { v.pause(); } });
     v.addEventListener('ended', () => { running = false; $('.ds-live').classList.remove('on'); if (!skipped) { if (greeting) showGreeting(); else showFinal(true); } $('#dsPause').disabled = true; $('#dsGo').textContent = 'Pogledaj ponovno'; });
-    $('#dsGo').addEventListener('click', () => { if (mixState === 'loading' || mixState === 'none') return; start(); $('#dsGo').textContent = 'Ispočetka'; });
+    $('#dsGo').addEventListener('click', () => { if (mixState === 'loading' || mixState === 'none') return;
+      if (greeting) { endEl.src = BASE + 'kraj.mp3?v=1'; endEl.muted = true; endEl.play().then(() => { endEl.pause(); endEl.currentTime = 0; }).catch(() => {}); }
+      start(); $('#dsGo').textContent = 'Ispočetka'; });
     $('#dsPause').addEventListener('click', togglePause);
     $('#dsSkip').addEventListener('click', skip);
     $('#dsFs').addEventListener('click', e => { e.stopPropagation(); toggleFs(); });
@@ -444,9 +466,9 @@ const DrawShow = (() => {
     document.addEventListener('fullscreenchange', fsChanged);
     document.addEventListener('webkitfullscreenchange', fsChanged);
     $('#dsClose').addEventListener('click', close);
-    $('#dsSnd').addEventListener('change', () => { const m = !$('#dsSnd').checked; mixEl.muted = m; if (!mixMode) v.muted = m; });
+    $('#dsSnd').addEventListener('change', () => { const m = !$('#dsSnd').checked; mixEl.muted = m; endEl.muted = m; if (!mixMode) v.muted = m; });
     $('#dsVoice').addEventListener('change', () => { if (!mixMode || mixEl.paused) prepareMix(); });
-    $('.ds-tv').addEventListener('click', () => { if ($('.ds-intro').classList.contains('on') || $('.ds-outro').classList.contains('on') || $('.ds-final').classList.contains('on') || $('.ds-pc').classList.contains('on')) return; running ? togglePause() : start(); });
+    $('.ds-tv').addEventListener('click', () => { if ($('.ds-intro').classList.contains('on') || $('.ds-outro').classList.contains('on') || $('.ds-final').classList.contains('on') || $('.ds-pc').classList.contains('on') || $('.ds-ty').classList.contains('on')) return; running ? togglePause() : start(); });
     document.addEventListener('keydown', onKey);
     new ResizeObserver(() => { lastSlip = -1; }).observe($('.ds-tv'));
     drawGfx(0);
