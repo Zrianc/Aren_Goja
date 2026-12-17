@@ -150,9 +150,9 @@ const DrawShow = (() => {
   @keyframes dsbl{50%{opacity:0}}
   .ds-pc{position:absolute;inset:0;z-index:6;overflow:hidden;background:#000;visibility:hidden;opacity:0;transition:opacity 1s,visibility 0s 1s;pointer-events:none}
   .ds-pc.on{visibility:visible;opacity:1;transition:opacity 1s}
-  .ds-pc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 40%}
-  .ds-pc.on img{animation:dspc 7.5s ease-out both}
-  @keyframes dspc{from{transform:scale(1.02)}to{transform:scale(1.22) translate(-6%,4%)}}
+  .ds-pc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 40%;transform-origin:63% 29%}
+  .ds-pc.on img{animation:dspc 7.5s cubic-bezier(.4,0,.2,1) both}
+  @keyframes dspc{from{transform:scale(1.02)}55%{transform:scale(2.2)}to{transform:scale(2.35)}}
   .ds-pc .cap{position:absolute;left:4%;bottom:9%;display:flex;flex-direction:column;align-items:flex-start;font-family:"Barlow Condensed",sans-serif}
   .ds-pc.on .cap{animation:dssl .7s .6s cubic-bezier(.2,.9,.2,1) both}
   .ds-pc .cap b{background:#e01b2f;color:#fff;font-weight:800;font-size:4.2cqh;padding:.1em .6em}
@@ -409,7 +409,7 @@ const DrawShow = (() => {
         <div class="ds-intro"><img src="${BASE}kaposvar.jpg" alt="Kaposvár, glavni trg"><div class="cap"><b>UŽIVO</b><span>Kaposvár</span><i>Ždrijeb skupina počinje</i></div></div>
         <div class="ds-live">UŽIVO</div>
         <img class="ds-org" src="${BASE}cuefa.svg?v=2" alt="ČUEFA">
-        <div class="ds-pc"><img src="${BASE}gojanec.jpg?v=2" alt="Tabla naselja Gojanec"><div class="cap"><b>GOJANEC</b><span>Pozdravi iz Gojanca</span><i>mjesta gdje je nastao ONK-BAK</i></div></div>
+        <div class="ds-pc"><img src="${BASE}gojanec.jpg?v=3" alt="Tabla naselja Gojanec"><div class="cap"><b>GOJANEC</b><span>Pozdravi iz Gojanca</span><i>mjesta gdje je nastao ONK-BAK</i></div></div>
         <div class="ds-final"></div>
         <div class="ds-outro"><img src="logo.png" alt="ONK-BAK"></div>
         <div class="ds-start"><span>▶ Pokreni ždrijeb</span></div>
