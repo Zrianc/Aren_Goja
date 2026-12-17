@@ -1,7 +1,7 @@
 /* ===== ŽDRIJEB S VIDEOM (8 ili 12 igrača) - drawshow.js =====
  * Kod 12 igrača video ima 12 izvlačenja: iza 7. izvlačenja ponove se snimke 2.-5. izvlačenja, a zadnje
  * izvlačenje je ono s kraja videa. Igrači idu redom u 3 skupine (Pacman, Brixton, Goja).
- * Ista emisija kao aplikacija "Ždrijeb igrača": uvod iz Kaposvára (10 s, uz pjesmu), video s 8 izvlačenja, odjavna špica s logom,
+ * Ista emisija kao aplikacija "Ždrijeb igrača": uvod iz Timbuktua (10 s, uz pjesmu), video s 8 izvlačenja, odjavna špica s logom,
  * ime na papiriću, glas, skupine Pacman i Brixton. Pacman = Stol 1, Brixton = Stol 2.
  * DrawShow.open({ names: [8 imena redom kako se izvlače], title }) */
 const DrawShow = (() => {
@@ -136,12 +136,12 @@ const DrawShow = (() => {
   .ds-ext .b{display:flex;gap:1em;white-space:nowrap;overflow:hidden}
   .ds-intro{position:absolute;inset:0;overflow:hidden;display:none;background:#000}
   .ds-intro.on{display:block}
-  .ds-intro img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 58%;animation:dskb 10.4s linear both}
+  .ds-intro img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 8%;transform-origin:50% 20%;animation:dskb 10.4s linear both}
   @keyframes dskb{from{transform:scale(1.02)}to{transform:scale(1.14) translate(-1%,1%)}}
   .ds-intro .cap{position:absolute;left:4%;bottom:9%;display:flex;flex-direction:column;align-items:flex-start;font-family:"Barlow Condensed",sans-serif;animation:dssl .7s .4s cubic-bezier(.2,.9,.2,1) both}
   @keyframes dssl{from{transform:translateX(-120%)}}
   .ds-intro .cap b{background:#e01b2f;color:#fff;font-weight:800;font-size:4.2cqh;padding:.1em .6em}
-  .ds-intro .cap span{background:linear-gradient(90deg,#0b1d63,#1d47d6);color:#fff;font-weight:800;font-size:8.5cqh;line-height:1.15;padding:.05em .55em .1em;text-transform:uppercase}
+  .ds-intro .cap span{background:linear-gradient(90deg,#0b1d63,#1d47d6);color:#fff;font-weight:800;font-size:7.6cqh;line-height:1.15;padding:.05em .55em .1em;text-transform:uppercase}
   .ds-intro .cap i{background:#fff;color:#0b1d63;font-style:normal;font-weight:700;font-size:3.8cqh;padding:.15em .7em}
   .ds-live{position:absolute;top:4.5%;left:3%;display:none;align-items:center;gap:.45em;background:#e01b2f;color:#fff;font:800 4.2cqh/1 "Barlow Condensed",sans-serif;letter-spacing:.06em;padding:.35em .6em;border-radius:3px;z-index:5;pointer-events:none}
   .ds-live.on{display:flex}
@@ -360,7 +360,7 @@ const DrawShow = (() => {
         <div class="ds-slip"></div>
         <div class="ds-gfx ds-pot"></div>
         <div class="ds-gfx ds-ext"><div class="h"></div><div class="b"></div></div>
-        <div class="ds-intro"><img src="${BASE}kaposvar.jpg" alt="Kaposvár, glavni trg"><div class="cap"><b>UŽIVO</b><span>Kaposvár</span><i>Ždrijeb skupina počinje</i></div></div>
+        <div class="ds-intro"><img src="${BASE}djenne.jpg" alt="Timbuktu, Mali"><div class="cap"><b>UŽIVO</b><span>Izvlačenje ONK-BAK</span><i>Timbuktu, Mali</i></div></div>
         <div class="ds-live">UŽIVO</div>
         <div class="ds-outro"><img src="logo.png" alt="ONK-BAK"></div>
         <div class="ds-start"><span>▶ Pokreni ždrijeb</span></div>
