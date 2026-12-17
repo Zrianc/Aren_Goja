@@ -148,6 +148,11 @@ const DrawShow = (() => {
   .ds-org{position:absolute;top:4%;right:6.5%;height:13cqh;z-index:5;pointer-events:none;opacity:.95}
   .ds-live::before{content:"";width:.5em;height:.5em;border-radius:50%;background:#fff;animation:dsbl 1.2s steps(2) infinite}
   @keyframes dsbl{50%{opacity:0}}
+  .ds-pc{position:absolute;top:16%;left:3%;width:31%;z-index:4;background:#fff;padding:1cqh 1cqh 0;border-radius:.6cqh;box-shadow:0 1.4cqh 3cqh #000a;transform:rotate(-2.5deg) translateX(-140%);transition:transform .9s cubic-bezier(.2,.9,.2,1);pointer-events:none}
+  .ds-pc.on{transform:rotate(-2.5deg) translateX(0)}
+  .ds-pc img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+  .ds-pc b{display:block;font:800 4.4cqh/1.1 "Barlow Condensed",sans-serif;color:#0b1d63;text-align:center;padding:.8cqh 0 0;letter-spacing:.03em}
+  .ds-pc i{display:block;font:italic 600 2.5cqh/1.2 Barlow,sans-serif;color:#b5462f;text-align:center;padding:.3cqh 0 1cqh}
   .ds-final{position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;justify-content:center;gap:3cqh;padding:4cqh 5cqw;background:linear-gradient(160deg,#0b1d63f2,#1d47d6e6);visibility:hidden;opacity:0;transition:opacity .8s,visibility 0s .8s;font-family:Barlow,system-ui,sans-serif;color:#fff}
   .ds-final.on{visibility:visible;opacity:1;transition:opacity .8s}
   .ds-final h3{margin:0;font:800 7cqh/1 "Barlow Condensed",sans-serif;letter-spacing:.04em;text-align:center}
@@ -238,6 +243,9 @@ const DrawShow = (() => {
     if (mixMode) t = Math.min(TOTAL, Math.max(0, mixEl.currentTime - INTRO));
     else { const s = SEGS[fbSeg] || SEGS[0]; t = s.vs + (v.currentTime - s.a); }
     const n = doneAt(t); if (n !== shown) { shown = n; drawGfx(n); }
+    // razglednica iz Gojanca tijekom zadnjeg izvlačenja
+    const last = VD[VD.length - 1];
+    $('.ds-pc').classList.toggle('on', t >= last.t0 - 6 && !$('.ds-final').classList.contains('on') && !$('.ds-outro').classList.contains('on'));
     $('.ds-ext').style.display = VEXT.some(([a, b]) => t >= a && t < b) ? 'flex' : 'none';
     const k = VD.findIndex(d => t >= d.t0 - 0.02 && t <= d.t1 + 0.05);
     if (k >= 0 && !$('.ds-final').classList.contains('on')) {
@@ -394,6 +402,7 @@ const DrawShow = (() => {
         <div class="ds-intro"><img src="${BASE}kaposvar.jpg" alt="Kaposvár, glavni trg"><div class="cap"><b>UŽIVO</b><span>Kaposvár</span><i>Ždrijeb skupina počinje</i></div></div>
         <div class="ds-live">UŽIVO</div>
         <img class="ds-org" src="${BASE}cuefa.svg?v=2" alt="ČUEFA">
+        <div class="ds-pc"><img src="${BASE}gojanec.svg?v=1" alt="Tabla naselja Gojanec"><b>POZDRAVI IZ GOJANCA</b><i>mjesta gdje je nastao ONK-BAK</i></div>
         <div class="ds-final"></div>
         <div class="ds-outro"><img src="logo.png" alt="ONK-BAK"></div>
         <div class="ds-start"><span>▶ Pokreni ždrijeb</span></div>
