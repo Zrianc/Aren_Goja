@@ -157,10 +157,10 @@ const DrawShow = (() => {
   .ds-fcol h4{margin:0 0 1.4cqh;font:800 4.4cqh/1 "Barlow Condensed",sans-serif;color:#ffc83d;text-transform:uppercase}
   .ds-fcol div{font:700 4.6cqh/1.5 "Barlow Condensed",sans-serif;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:0;animation:dsfin .5s both}
   @keyframes dsfin{from{opacity:0;transform:translateY(1cqh)}to{opacity:1;transform:none}}
-  .ds-outro{position:absolute;inset:0;z-index:7;display:grid;place-items:center;background:radial-gradient(circle at 50% 50%,#0a1a5c 0%,#000 70%);visibility:hidden;opacity:0;transition:opacity 1.2s,visibility 0s 1.2s}
+  .ds-outro{position:absolute;inset:0;z-index:7;display:grid;place-items:center;background:radial-gradient(circle at 50% 50%,#fbf6ea 0%,#efe6d3 45%,#b39a68 100%);visibility:hidden;opacity:0;transition:opacity 1.2s,visibility 0s 1.2s}
   .ds-outro.on{visibility:visible;opacity:1;transition:opacity 1.2s}
-  .ds-outro img{height:86cqh;width:86cqh;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #1f6bff55,0 0 60px #1f6bffaa}
-  .ds-outro.on img{animation:dsout 7s cubic-bezier(.2,.8,.2,1) both,dsglow 2.4s 2s ease-in-out infinite alternate}
+  .ds-outro img{height:84cqh;width:auto;max-width:92%;object-fit:contain;filter:drop-shadow(0 .6cqh 1.6cqh #0005)}
+  .ds-outro.on img{animation:dsout 7s cubic-bezier(.2,.8,.2,1) both}
   @keyframes dsout{from{transform:scale(.55) rotate(-12deg);opacity:0;filter:brightness(2)}35%{opacity:1;filter:brightness(1.2)}to{transform:scale(1) rotate(0);filter:brightness(1)}}
   @keyframes dsglow{to{box-shadow:0 0 0 2px #ffd70066,0 0 90px #ffd70066}}
   .ds-stage{position:relative;width:100%;display:flex;align-items:center;justify-content:center;background:#000;border-radius:10px}
